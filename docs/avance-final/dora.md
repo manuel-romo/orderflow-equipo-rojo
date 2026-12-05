@@ -1,6 +1,6 @@
 # Métricas DORA — OrderFlow (Equipo Rojo)
 
-Este documento presenta las **5 métricas DORA** calculadas a partir de la evidencia real del repositorio `manuel-romo/orderflow-equipo-rojo` (historial de commits, Pull Requests y ejecuciones de GitHub Actions).
+Este documento presenta las **5 métricas DORA** calculadas a partir de la evidencia real del repositorio `orderflow-equipo-rojo` (historial de commits, Pull Requests y ejecuciones de GitHub Actions).
 
 ---
 
