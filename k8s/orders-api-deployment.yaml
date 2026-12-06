@@ -10,7 +10,7 @@ metadata:
     io.kompose.service: orders-api
   name: orders-api
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       io.kompose.service: orders-api
@@ -31,4 +31,10 @@ spec:
           ports:
             - containerPort: 8080
               protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
       restartPolicy: Always
