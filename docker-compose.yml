@@ -1,0 +1,9 @@
+services:
+  orders-api:
+    build: .
+    image: orders-api:1.0.0
+    ports:
+      - "8080:8080"
+    labels:
+      kompose.service.type: nodeport
+      kompose.image-pull-policy: IfNotPresent
