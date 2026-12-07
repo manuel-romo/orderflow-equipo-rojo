@@ -20,7 +20,7 @@ public class OrderController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Order> get(@PathVariable long id) {
+    public ResponseEntity<Order> get(@PathVariable("id") long id) {
         return service.find(id).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
