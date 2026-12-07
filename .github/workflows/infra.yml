@@ -58,6 +58,15 @@ jobs:
       - name: Plan
         run: terraform plan -input=false -out=tfplan
 
+      - name: Publicar plan en el resumen del run
+        run: |
+          {
+            echo "## Terraform plan"
+            echo '```'
+            terraform show -no-color tfplan | tail -n 80
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Apply (solo al hacer merge a main)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: terraform apply -input=false tfplan

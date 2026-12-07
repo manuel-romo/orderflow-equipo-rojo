@@ -51,6 +51,12 @@ resource "aws_iam_role_policy_attachment" "logs" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
+# Permiso para que la funcion envie trazas a AWS X-Ray
+resource "aws_iam_role_policy_attachment" "xray" {
+  role       = aws_iam_role.lambda.name
+  policy_arn = "arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess"
+}
+
 resource "aws_lambda_function" "notifications" {
   function_name    = local.nombre
   role             = aws_iam_role.lambda.arn
@@ -61,5 +67,10 @@ resource "aws_lambda_function" "notifications" {
   memory_size      = var.memoria
   timeout          = var.timeout
 
-  depends_on = [aws_iam_role_policy_attachment.logs]
+  # X-Ray: cada invocacion genera una traza (Init + Invocation) visible en CloudWatch -> Trace Map
+  tracing_config {
+    mode = "Active"
+  }
+
+  depends_on = [aws_iam_role_policy_attachment.logs, aws_iam_role_policy_attachment.xray]
 }
