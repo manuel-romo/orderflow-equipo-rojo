@@ -54,3 +54,4 @@
 ## 3. Uso de Inteligencia Artificial
 
 Se utilizó inteligencia artificial como herramienta de apoyo en el desarrollo del frontend y en la redacción de parte de la documentación de este avance. Todo el contenido generado fue revisado exhaustivamente, probado y ajustado por el equipo.
+El prompt utilizado para el frontend se encuentra en [prompt-frontend.md](prompt-frontend.md).
