@@ -39,6 +39,11 @@ resource "aws_cloudwatch_metric_alarm" "lambda_errores" {
   treat_missing_data  = "notBreaching"
 
   alarm_actions = [aws_sns_topic.alertas_lambda.arn]
+  ok_actions    = [aws_sns_topic.alertas_lambda.arn] # avisa tambien cuando vuelve a OK
+}
+
+output "sns_topic_arn" {
+  value = aws_sns_topic.alertas_lambda.arn
 }
 
 output "alarma_lambda" {
